@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClimbFest — Система судейства соревнований</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #121212;
+      color: #e5e5e5;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 26px;
+      color: #f59e0b;
+    }
+    .header p {
+      color: #9ca3af;
+      margin-top: 6px;
+    }
+    .card {
+      background: #1e1e1e;
+      border: 1px solid #2e2e2e;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 18px;
+      color: #ffffff;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 0;
+    }
+    li {
+      margin-bottom: 8px;
+      color: #d1d5db;
+    }
+    .gallery {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+    .gallery img {
+      width: 200px;
+      border-radius: 8px;
+      border: 1px solid #333;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      text-align: center;
+      padding: 14px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+      color: #ffffff;
+    }
+    .btn-tg { background-color: #2563eb; }
+    .btn-wa { background-color: #16a34a; }
+    .btn-tel { background-color: #334155; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>ClimbFest Judge</h1>
+      <p>Мобильная система судейства скалолазных фестивалей</p>
+    </div>
+
+    <div class="card">
+      <h2>Преимущества системы</h2>
+      <ul>
+        <li><strong>Мгновенные протоколы:</strong> результаты сразу попадают в Google Таблицы без ручного переноса с бумажек.</li>
+        <li><strong>Синхронизация судей:</strong> все судьи видят актуальную историю попыток в реальном времени.</li>
+        <li><strong>Удобный интерфейс:</strong> крупные кнопки и защита от случайных ошибок при выставлении оценок.</li>
+        <li><strong>Работа с любого смартфона:</strong> не требует установки из магазинов приложений.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Интерфейс приложения</h2>
+      <div class="gallery">
+        <img src="images/screen1.png" alt="Выбор трассы">
+        <img src="images/screen2.png" alt="Панель судейства">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Связаться со мной</h2>
+      <a href="https://t.me" class="btn btn-tg">Написать в Telegram</a>
+      <a href="https://wa.me" class="btn btn-wa">Написать в WhatsApp</a>
+      <a href="tel:+79000000000" class="btn btn-tel">Позвонить</a>
+    </div>
+  </div>
+</body>
+</html>
