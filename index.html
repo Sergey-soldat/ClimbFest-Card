@@ -47,6 +47,13 @@
       border-radius: 16px;
     }
 
+    .brand-logo {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto 20px;
+    }
+
     .brand-badge {
       display: inline-block;
       background: rgba(230, 57, 70, 0.15);
@@ -268,7 +275,7 @@
   <div class="container">
     <!-- Заголовок -->
     <header>
-      <div class="brand-badge">CLIMB LIVE SYSTEM (CLS)</div>
+      <img src="images/cls_logo_string.png" alt="CLIMB LIVE SYSTEM" class="brand-logo" />
       <h1>Система судейства и живых результатов</h1>
       <p class="subtitle">
         Профессиональный инструмент для проведения соревнований и фестивалей по боулдерингу: от клика судьи на трассе до вывода финалистов на большой экран.
@@ -389,13 +396,16 @@
       </p>
       <div class="contacts-grid">
         <!-- Замените your_telegram_username на ваш ник в Telegram (без @) -->
-        <a href="https://t.me" target="_blank" class="btn btn-tg">
+        <a href="https://t.me/Sergey_Ryadovoy" target="_blank" rel="noopener" class="btn btn-tg">
           ✈️ Написать в Telegram
         </a>
         <!-- Замените your_email@example.com на вашу почту -->
-        <a href="mailto:your_email@example.com" class="btn btn-mail">
+        <a href="mailto:ryadovoysergey@https://gmail.com" class="btn btn-mail">
           ✉️ Написать на Email
         </a>
+        <button type="button" onclick="copyEmail(this)" class="btn btn-mail" style="cursor: pointer; font-family: inherit;">
+          📋 Скопировать: ryadovoysergey@gmail.com
+        </button>
       </div>
     </section>
 
@@ -403,5 +413,13 @@
       © Sergey Ryadovoy, 2026 • CLIMB LIVE SYSTEM
     </footer>
   </div>
+  <script>
+    function copyEmail(btn) {
+      navigator.clipboard.writeText('ryadovoysergey@gmail.com');
+      const oldText = btn.innerHTML;
+      btn.innerHTML = '✅ Почта скопирована!';
+      setTimeout(() => { btn.innerHTML = oldText; }, 2000);
+    }
+  </script>
 </body>
 </html>
