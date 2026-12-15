@@ -1,115 +1,407 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ClimbFest — Система судейства соревнований</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLIMB LIVE SYSTEM — Система судейства и живых результатов</title>
   <style>
+    :root {
+      --bg-main: #0f1115;
+      --bg-card: #1a1d24;
+      --bg-card-hover: #222630;
+      --accent-red: #e63946;
+      --accent-blue: #2563eb;
+      --accent-green: #10b981;
+      --accent-gold: #f59e0b;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-color: #2c313c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #121212;
-      color: #e5e5e5;
-      line-height: 1.5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.55;
+      padding: 24px 16px 48px;
     }
+
     .container {
-      max-width: 480px;
+      max-width: 860px;
       margin: 0 auto;
-      padding: 24px 16px;
     }
-    .header {
+
+    /* Шапка */
+    header {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 32px;
+      padding: 28px 20px;
+      background: linear-gradient(145deg, #1a1d24 0%, #14171d 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
     }
-    .header h1 {
-      margin: 0;
-      font-size: 26px;
-      color: #f59e0b;
+
+    .brand-badge {
+      display: inline-block;
+      background: rgba(230, 57, 70, 0.15);
+      color: #ff5c69;
+      border: 1px solid rgba(230, 57, 70, 0.35);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
     }
-    .header p {
-      color: #9ca3af;
-      margin-top: 6px;
-    }
-    .card {
-      background: #1e1e1e;
-      border: 1px solid #2e2e2e;
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-    .card h2 {
-      margin: 0 0 12px 0;
-      font-size: 18px;
-      color: #ffffff;
-    }
-    ul {
-      padding-left: 20px;
-      margin: 0;
-    }
-    li {
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
       margin-bottom: 8px;
+      background: linear-gradient(90deg, #ffffff 0%, #d1d5db 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Плашка про офлайн и глушилки */
+    .offline-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(37, 99, 235, 0.12) 100%);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .offline-icon {
+      font-size: 1.8rem;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .offline-banner h3 {
+      font-size: 1.1rem;
+      color: #34d399;
+      margin-bottom: 4px;
+    }
+
+    .offline-banner p {
+      font-size: 0.95rem;
       color: #d1d5db;
     }
-    .gallery {
+
+    /* Секции */
+    .section-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 18px;
       display: flex;
+      align-items: center;
       gap: 10px;
-      overflow-x: auto;
-      padding-bottom: 8px;
     }
-    .gallery img {
-      width: 200px;
-      border-radius: 8px;
-      border: 1px solid #333;
+
+    /* Сетка преимуществ */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
     }
-    .btn {
-      display: block;
-      width: 100%;
-      box-sizing: border-box;
-      text-align: center;
-      padding: 14px;
+
+    .feature-item {
+      background: #14171d;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 18px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .feature-item:hover {
+      transform: translateY(-2px);
+      border-color: #4b5563;
+    }
+
+    .feature-icon {
+      font-size: 1.5rem;
       margin-bottom: 10px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 16px;
+      display: block;
+    }
+
+    .feature-item h4 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 6px;
       color: #ffffff;
     }
-    .btn-tg { background-color: #2563eb; }
-    .btn-wa { background-color: #16a34a; }
-    .btn-tel { background-color: #334155; }
+
+    .feature-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Блок кастомизации под фестиваль */
+    .custom-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(230, 57, 70, 0.08) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+    }
+
+    .custom-box h3 {
+      color: #fbbf24;
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+    }
+
+    .custom-box p {
+      font-size: 0.95rem;
+      color: #e5e7eb;
+    }
+
+    /* Галерея скриншотов */
+    .gallery-phones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .gallery-wide {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .screen-card {
+      background: #14171d;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .screen-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 8px;
+      border: 1px solid #262a34;
+    }
+
+    .screen-caption {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Контакты */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #ffffff;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-tg {
+      background-color: #229ed9;
+    }
+
+    .btn-mail {
+      background-color: #374151;
+      border: 1px solid #4b5563;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 16px;
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="header">
-      <h1>ClimbFest Judge</h1>
-      <p>Мобильная система судейства скалолазных фестивалей</p>
-    </div>
+    <!-- Заголовок -->
+    <header>
+      <div class="brand-badge">CLIMB LIVE SYSTEM (CLS)</div>
+      <h1>Система судейства и живых результатов</h1>
+      <p class="subtitle">
+        Профессиональный инструмент для проведения соревнований и фестивалей по боулдерингу: от клика судьи на трассе до вывода финалистов на большой экран.
+      </p>
+    </header>
 
-    <div class="card">
-      <h2>Преимущества системы</h2>
-      <ul>
-        <li><strong>Мгновенные протоколы:</strong> результаты сразу попадают в Google Таблицы без ручного переноса с бумажек.</li>
-        <li><strong>Синхронизация судей:</strong> все судьи видят актуальную историю попыток в реальном времени.</li>
-        <li><strong>Удобный интерфейс:</strong> крупные кнопки и защита от случайных ошибок при выставлении оценок.</li>
-        <li><strong>Работа с любого смартфона:</strong> не требует установки из магазинов приложений.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>Интерфейс приложения</h2>
-      <div class="gallery">
-        <img src="images/screen1.png" alt="Выбор трассы">
-        <img src="images/screen2.png" alt="Панель судейства">
+    <!-- Автономность и офлайн -->
+    <div class="offline-banner">
+      <div class="offline-icon">📡</div>
+      <div>
+        <h3>Работает автономно — даже без интернета и при глушении связи</h3>
+        <p>
+          Система пока не размещена в облаке, но в этом её главное преимущество на площадке: сервер разворачивается локально прямо на скалодроме. Судьи и табло работают по локальной Wi-Fi сети без задержек, даже в подвальных залах и в зонах, где глушат мобильный интернет.
+        </p>
       </div>
     </div>
 
-    <div class="card">
-      <h2>Связаться со мной</h2>
-      <a href="https://t.me" class="btn btn-tg">Написать в Telegram</a>
-      <a href="https://wa.me" class="btn btn-wa">Написать в WhatsApp</a>
-      <a href="tel:+79000000000" class="btn btn-tel">Позвонить</a>
+    <!-- Основные преимущества -->
+    <section class="section-card">
+      <h2 class="section-title">Возможности системы</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <span class="feature-icon">⚡</span>
+          <h4>Мгновенная оценка попыток</h4>
+          <p>
+            Судьи отмечают «Попытку», «Зону» или «ТОП» со своего смартфона в один клик. Никаких бумажных карточек, очередей у секретариата и ручного переноса данных.
+          </p>
+        </div>
+
+        <div class="feature-item">
+          <span class="feature-icon">📺</span>
+          <h4>Живое табло с отсечкой финала</h4>
+          <p>
+            Текущий рейтинг в реальном времени выводится на телевизор или проектор в зале. Линия квоты финала сразу показывает, кто из спортсменов проходит в следующий раунд уже по ходу квалификации.
+          </p>
+        </div>
+
+        <div class="feature-item">
+          <span class="feature-icon">📊</span>
+          <h4>Мгновенные протоколы в Google Таблицах</h4>
+          <p>
+            Все оценки автоматически формируются в готовые судейские и итоговые протоколы на базе Google Таблиц — их можно скачать в один клик или сразу отправить на печать.
+          </p>
+        </div>
+
+        <div class="feature-item">
+          <span class="feature-icon">🛡️</span>
+          <h4>Защита от ошибок и потери данных</h4>
+          <p>
+            Умный интерфейс не даст поставить лишнюю попытку после ТОПа или пропустить порядок попыток. При кратковременном обрыве Wi-Fi оценки сохраняются в памяти телефона и досылаются автоматически.
+          </p>
+        </div>
+
+        <div class="feature-item">
+          <span class="feature-icon">📱</span>
+          <h4>Без установки приложений</h4>
+          <p>
+            Работает в обычном браузере любого смартфона (iOS / Android). Судье достаточно отсканировать QR-код на брифинге и выбрать свою трассу.
+          </p>
+        </div>
+
+        <div class="feature-item">
+          <span class="feature-icon">🔄</span>
+          <h4>Синхронизация всех судей</h4>
+          <p>
+            Все судьи на площадке видят актуальную историю попыток каждого спортсмена в реальном времени и могут быстро найти участника по стартовому номеру или фамилии.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Адаптация под правила -->
+    <div class="custom-box">
+      <h3>⚙️ Настроим CLS под ваши правила и формат фестиваля</h3>
+      <p>
+        Разные возрастные группы, разделение на лиги (Бронза, Серебро, Золото, Спортсмены), разное количество трасс, динамический или фиксированный режим попыток — мы адаптируем систему под регламент именно ваших соревнований.
+      </p>
     </div>
+
+    <!-- Интерфейс приложения -->
+    <section class="section-card">
+      <h2 class="section-title">Как это выглядит в работе</h2>
+      
+      <!-- Мобильные экраны судей -->
+      <div class="gallery-phones">
+        <div class="screen-card">
+          <img src="images/select_of_track.png" alt="Выбор трассы" />
+          <div class="screen-caption">1. Выбор трассы судьёй</div>
+        </div>
+        <div class="screen-card">
+          <img src="images/select_of_attlete.png" alt="Поиск участника" />
+          <div class="screen-caption">2. Быстрый поиск по номеру или фамилии</div>
+        </div>
+        <div class="screen-card">
+          <img src="images/scoring_panel.png" alt="Панель оценки попыток" />
+          <div class="screen-caption">3. Выставление попыток, зон и топов</div>
+        </div>
+      </div>
+
+      <!-- Широкие экраны: табло и таблица -->
+      <div class="gallery-wide">
+        <div class="screen-card">
+          <img src="images/live_scoring_TV.png" alt="Живое табло на телевизоре" />
+          <div class="screen-caption">4. Живое табло на телевизоре с отсечкой финалистов</div>
+        </div>
+        <div class="screen-card">
+          <img src="images/protocol_of_sheets.png" alt="Готовый протокол в Google Таблицах" />
+          <div class="screen-caption">5. Готовый протокол в Google Таблицах для печати</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="section-card">
+      <h2 class="section-title">Связаться для подключения</h2>
+      <p style="color: var(--text-muted); margin-bottom: 18px; font-size: 0.95rem;">
+        Хотите использовать CLIMB LIVE SYSTEM на своём фестивале или задать вопросы по настройке? Напишите мне:
+      </p>
+      <div class="contacts-grid">
+        <!-- Замените your_telegram_username на ваш ник в Telegram (без @) -->
+        <a href="https://t.me" target="_blank" class="btn btn-tg">
+          ✈️ Написать в Telegram
+        </a>
+        <!-- Замените your_email@example.com на вашу почту -->
+        <a href="mailto:your_email@example.com" class="btn btn-mail">
+          ✉️ Написать на Email
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      © Sergey Ryadovoy, 2026 • CLIMB LIVE SYSTEM
+    </footer>
   </div>
 </body>
 </html>
