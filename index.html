@@ -8,7 +8,6 @@
     :root {
       --bg-main: #0f1115;
       --bg-card: #1a1d24;
-      --bg-card-hover: #222630;
       --accent-red: #e63946;
       --accent-blue: #2563eb;
       --accent-green: #10b981;
@@ -40,7 +39,7 @@
     /* Шапка */
     header {
       text-align: center;
-      margin-bottom: 32px;
+      margin-bottom: 24px;
       padding: 28px 20px;
       background: linear-gradient(145deg, #1a1d24 0%, #14171d 100%);
       border: 1px solid var(--border-color);
@@ -54,25 +53,11 @@
       margin: 0 auto 20px;
     }
 
-    .brand-badge {
-      display: inline-block;
-      background: rgba(230, 57, 70, 0.15);
-      color: #ff5c69;
-      border: 1px solid rgba(230, 57, 70, 0.35);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
     h1 {
-      font-size: 2.1rem;
+      font-size: 2rem;
       font-weight: 800;
-      letter-spacing: 0.5px;
-      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+      margin-bottom: 10px;
       background: linear-gradient(90deg, #ffffff 0%, #d1d5db 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -81,11 +66,11 @@
     .subtitle {
       color: var(--text-muted);
       font-size: 1.05rem;
-      max-width: 600px;
+      max-width: 640px;
       margin: 0 auto;
     }
 
-    /* Плашка про офлайн и глушилки */
+    /* Плашка про автономность */
     .offline-banner {
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(37, 99, 235, 0.12) 100%);
       border: 1px solid rgba(16, 185, 129, 0.4);
@@ -107,7 +92,7 @@
     .offline-banner h3 {
       font-size: 1.1rem;
       color: #34d399;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .offline-banner p {
@@ -228,52 +213,192 @@
       font-weight: 500;
     }
 
-    /* Контакты */
-    .contacts-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+    /* Блок про атмосферу фестиваля и экономию времени */
+    .atmosphere-box {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.12) 0%, rgba(16, 185, 129, 0.1) 100%);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
     }
 
-    .btn {
+    .atmosphere-icon {
+      font-size: 1.9rem;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .atmosphere-box h3 {
+      font-size: 1.12rem;
+      color: #93c5fd;
+      margin-bottom: 6px;
+    }
+
+    .atmosphere-box p {
+      font-size: 0.96rem;
+      color: #e5e7eb;
+    }
+
+    /* Двухколоночный блок Подключения */
+    .connect-card {
+      background-color: #14171d;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .connect-card {
+        grid-template-columns: 1fr;
+        padding: 22px;
+        gap: 20px;
+      }
+    }
+
+    .connect-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    .connect-left h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .connect-left p {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .contact-panel {
+      background-color: #1a1d24;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .author-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      color: #38bdf8;
+      font-weight: 700;
+      font-size: 1.05rem;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .author-info {
+      min-width: 0;
+    }
+
+    .author-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .author-email {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    .copy-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+      background: none;
+      border: none;
+      color: #38bdf8;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 0;
+      font-family: inherit;
+      transition: opacity 0.2s ease;
+    }
+
+    .copy-link-btn:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+
+    .action-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      padding: 14px 20px;
-      border-radius: 12px;
-      font-size: 1rem;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.94rem;
       font-weight: 600;
       text-decoration: none;
       color: #ffffff;
       transition: opacity 0.2s ease, transform 0.15s ease;
     }
 
-    .btn:hover {
+    .btn-action:hover {
       opacity: 0.92;
       transform: translateY(-1px);
     }
 
-    .btn-tg {
-      background-color: #229ed9;
+    .btn-tg-solid {
+      background-color: #1d74b8;
     }
 
-    .btn-mail {
-      background-color: #374151;
-      border: 1px solid #4b5563;
+    .btn-email-dark {
+      background-color: #14171d;
+      border: 1px solid #374151;
     }
 
     footer {
       text-align: center;
       color: var(--text-muted);
       font-size: 0.85rem;
-      margin-top: 16px;
+      margin-top: 12px;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Заголовок -->
+    <!-- Шапка -->
     <header>
       <img src="images/cls_logo_string.png" alt="CLIMB LIVE SYSTEM" class="brand-logo" />
       <h1>Платформа судейства и результатов в live-режиме</h1>
@@ -282,18 +407,18 @@
       </p>
     </header>
 
-    <!-- Автономность и офлайн -->
+    <!-- Автономность -->
     <div class="offline-banner">
       <div class="offline-icon">📡</div>
       <div>
         <h3>Работает автономно — даже без интернета и при глушении связи</h3>
         <p>
-          Эту систему пока не получится найти в Интернете, но скоро мы это исправим. Сейчас судьи и табло работают по локальной Wi-Fi сети без задержек, даже с самыми сложными условиями связи.
+          Судьи и табло работают по локальной Wi-Fi сети без задержек, даже в закрытых залах и в условиях, где глушат мобильный интернет.
         </p>
       </div>
     </div>
 
-    <!-- Основные преимущества -->
+    <!-- Возможности системы -->
     <section class="section-card">
       <h2 class="section-title">Возможности системы</h2>
       <div class="features-grid">
@@ -347,21 +472,7 @@
       </div>
     </section>
 
-    <!-- Рассказ о возникновении -->
-    <div class="offline-banner">
-      <div class="offline-icon">🎄</div>
-      <div>
-        <h3>История от автора</h3>
-        <p>
-          Скалолазные фестивали - это мероприятия, которые многие из нас ждут с нетерпением. Это встречи со старыми друзьями, на которых с эмоциями делишься впечатлением от топнутой трассы.
-          Это тусовки тех, кто разделяет твои увлечения. На прошлом новогоднем фестивале я заметил, как моя девушка считала итоговые результаты, как это было нелегко и нужно было сохранять внимание и концетрацию.
-          Но в преддверии праздников уже хотелось отдыхать и проводить время за общением с друзьями.
-          Проводите время с близкими и друзьями, наслаждайтесь моментом, а результаты покажет и посчитает эта система.
-        </p>
-      </div>
-    </div>
-
-    <!-- Адаптация под правила -->
+    <!-- Настройка под фестиваль -->
     <div class="custom-box">
       <h3>⚙️ Настроим CLS под ваши правила и формат фестиваля</h3>
       <p>
@@ -369,11 +480,10 @@
       </p>
     </div>
 
-    <!-- Интерфейс приложения -->
+    <!-- Галерея -->
     <section class="section-card">
       <h2 class="section-title">Как это выглядит в работе</h2>
-      
-      <!-- Мобильные экраны судей -->
+
       <div class="gallery-phones">
         <div class="screen-card">
           <img src="images/select_of_track.png" alt="Выбор трассы" />
@@ -389,7 +499,6 @@
         </div>
       </div>
 
-      <!-- Широкие экраны: табло и таблица -->
       <div class="gallery-wide">
         <div class="screen-card">
           <img src="images/live_scoring_TV.png" alt="Живое табло на телевизоре" />
@@ -402,24 +511,59 @@
       </div>
     </section>
 
-    <!-- Контакты -->
-    <section class="section-card">
-      <h2 class="section-title">Связаться для подключения</h2>
-      <p style="color: var(--text-muted); margin-bottom: 18px; font-size: 0.95rem;">
-        Хотите использовать CLIMB LIVE SYSTEM на своём фестивале или задать вопросы по настройке? Напишите мне:
-      </p>
-      <div class="contacts-grid">
-        <!-- Замените your_telegram_username на ваш ник в Telegram (без @) -->
-        <a href="https://t.me/Sergey_Ryadovoy" target="_blank" rel="noopener" class="btn btn-tg">
-          ✈️ Написать Сергею в Telegram
+    <!-- Блок про экономию времени и атмосферу -->
+    <div class="atmosphere-box">
+      <div class="atmosphere-icon">🤝</div>
+      <div>
+        <h3>Меньше бумажной рутины - больше живого общения и тусовки!</h3>
+        <p>
+          Больше не нужно тратить драгоценное время и силы на ручной пересчёт бумажных протоколов и заполнения и сверкой карточек участников после сетов. 
+          Это время лучше посвятить встрече со старыми друзьями, поддержке участников и по-настоящему проникнуться атмосферой фестиваля.
+        </p>
+      </div>
+    </div>
+
+    <!-- Блок Подключения -->
+    <section class="connect-card">
+      <div class="connect-left">
+        <div class="connect-label">ПОДКЛЮЧЕНИЕ</div>
+        <h2>Хотите CLIMB LIVE SYSTEM на своём фестивале?</h2>
+        <p>
+          Напишите мне — всё обсудим.
+        </p>
+      </div>
+
+      <div class="contact-panel">
+        <div class="author-row">
+          <div class="author-avatar">СР</div>
+          <div class="author-info">
+            <div class="author-name">Сергей Рядовой</div>
+            <div class="author-email">ryadovoysergey@gmail.com</div>
+            <button type="button" onclick="copyEmail(this)" class="copy-link-btn">
+              ❐ Копировать
+            </button>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <a href="https://t.me" target="_blank" rel="noopener" class="btn-action btn-tg-solid">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+            Telegram
+          </a>
+          <a href="mailto:ryadovoysergey@https://gmail.com" class="btn-action btn-email-dark">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M2 6.5v11c0 .83.67 1.5 1.5 1.5H6V9.7L2 6.5z"/>
+            <path fill="#34A853" d="M22 6.5v11c0 .83-.67 1.5-1.5 1.5H18V9.7l4-3.2z"/>
+            <path fill="#FBBC05" d="M18 9.7V19h2.5c.83 0 1.5-.67 1.5-1.5v-11l-4 3.2z"/>
+            <path fill="#EA4335" d="M18 9.7l-6 4.5-6-4.5V5.5l6 4.5 6-4.5v4.2z"/>
+            <path fill="#C5221F" d="M2 6.5l4 3.2V5.5L4.5 4.38C3.27 3.45 2 4.33 2 5.87V6.5z"/>
+            <path fill="#EA4335" d="M22 6.5l-4 3.2V5.5l1.5-1.12C20.73 3.45 22 4.33 22 5.87V6.5z"/>
+          </svg>
+          Email
         </a>
-        <!-- Замените your_email@example.com на вашу почту -->
-        <a href="mailto:ryadovoysergey@https://gmail.com" class="btn btn-mail">
-          ✉️ Написать Сергею на Email
-        </a>
-        <button type="button" onclick="copyEmail(this)" class="btn btn-mail" style="cursor: pointer; font-family: inherit;">
-          📋 Скопировать почту Сергея: ryadovoysergey@gmail.com
-        </button>
+        </div>
       </div>
     </section>
 
@@ -427,11 +571,12 @@
       © Sergey Ryadovoy, 2026 • CLIMB LIVE SYSTEM
     </footer>
   </div>
+
   <script>
     function copyEmail(btn) {
       navigator.clipboard.writeText('ryadovoysergey@gmail.com');
       const oldText = btn.innerHTML;
-      btn.innerHTML = '✅ Почта скопирована!';
+      btn.innerHTML = '✅ Скопировано';
       setTimeout(() => { btn.innerHTML = oldText; }, 2000);
     }
   </script>
